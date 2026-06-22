@@ -30,10 +30,15 @@ jobs:
             -t ghcr.io/${{ github.repository_owner }}/logstorm-backend:latest \
             .
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
       - name: Lint frontend
         working-directory: frontend/dashboard
         run: |
-          npm install
+          npm ci
           npm run lint
 
       - name: Push Docker image to GHCR
